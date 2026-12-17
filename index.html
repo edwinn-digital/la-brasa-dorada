@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Brasa Dorada | Cocina Casera y a la Parrilla</title>
+  <style>
+    :root {
+      --bg: #fffaf5;
+      --surface: #ffffff;
+      --primary: #c0392b;
+      --primary-dark: #962d22;
+      --accent: #f39c12;
+      --text: #2c2420;
+      --muted: #6e625b;
+      --border: #ecdcd0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navegación */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(44, 36, 32, 0.85), rgba(192, 57, 43, 0.75)),
+                  url("https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 5.5rem 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      max-width: 750px;
+      margin: 0 auto 1rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      opacity: 0.95;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #2c2420;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    /* Secciones generales */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    /* Menú */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .menu-card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 0.5rem;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1rem;
+      gap: 1rem;
+    }
+
+    .menu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-name {
+      font-weight: 700;
+    }
+
+    .item-desc {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .item-price {
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Info / Horarios y Ubicación */
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .info-box h3 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Contacto / CTA */
+    .cta-section {
+      background-color: var(--primary);
+      color: #fff;
+      text-align: center;
+      border-radius: 16px;
+      padding: 3rem 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .cta-section h2 {
+      font-size: 1.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-section p {
+      margin-bottom: 1.5rem;
+      opacity: 0.95;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      nav a { margin-left: 0.75rem; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">🔥 La Brasa Dorada</a>
+      <nav>
+        <a href="#menu">Menú</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#contacto">Pedir ahora</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Sabor casero directo de la parrilla a tu mesa</h1>
+    <p>Cortes jugosos, tacos artesanales y aguas frescas preparadas al día. Ven en familia o pide a domicilio.</p>
+    <a href="#menu" class="btn">Ver menú</a>
+  </div>
+
+  <section id="menu">
+    <h2 class="section-title">Nuestro Menú</h2>
+    <p class="section-subtitle">Precios de ejemplo — listos para cambiar según tu cliente.</p>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <h3>Especialidades</h3>
+        <div class="menu-item">
+          <div>
+            <span class="item-name">Arrachera a la Parrilla</span>
+            <span class="item-desc">Con nopales, cebollitas, guacamole y tortillas hechas a mano.</span>
+          </div>
+          <span class="item-price">$240</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <span class="item-name">Hamburguesa de la Casa</span>
+            <span class="item-desc">Carne 100% res, queso cheddar, tocino y papas gajo.</span>
+          </div>
+          <span class="item-price">$165</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <span class="item-name">Orden de Tacos de Asada (4)</span>
+            <span class="item-desc">Con cilantro, cebolla y salsas de la casa.</span>
+          </div>
+          <span class="item-price">$120</span>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <h3>Entradas y Extras</h3>
+        <div class="menu-item">
+          <div>
+            <span class="item-name">Guacamole con Totopos</span>
+            <span class="item-desc">Recién preparado con aguacate Hass.</span>
+          </div>
+          <span class="item-price">$95</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <span class="item-name">Queso Fundido</span>
+            <span class="item-desc">Natural o con chorizo artesanal.</span>
+          </div>
+          <span class="item-price">$115</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <span class="item-name">Papas a la Francesa</span>
+            <span class="item-desc">Crujientes, sazonadas con especias de la casa.</span>
+          </div>
+          <span class="item-price">$75</span>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <h3>Bebidas y Postres</h3>
+        <div class="menu-item">
+          <div>
+            <span class="item-name">Agua Fresca del Día (1 L)</span>
+            <span class="item-desc">Horchata, jamaica o limón con chía.</span>
+          </div>
+          <span class="item-price">$55</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <span class="item-name">Refrescos</span>
+            <span class="item-desc">Coca-Cola, Sprite, Fanta (355 ml).</span>
+          </div>
+          <span class="item-price">$35</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <span class="item-name">Flan Napolitano Casero</span>
+            <span class="item-desc">Con caramelo suave y un toque de vainilla.</span>
+          </div>
+          <span class="item-price">$70</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="horarios">
+    <h2 class="section-title">Horarios y Ubicación</h2>
+    <p class="section-subtitle">Te esperamos todos los días con la mejor atención.</p>
+    <div class="info-box">
+      <div>
+        <h3>📍 Dirección</h3>
+        <p>Av. Principal #123, Col. Centro<br>Tu Ciudad, México</p>
+      </div>
+      <div>
+        <h3>🕒 Horario</h3>
+        <p>Lunes a Domingo<br>12:00 PM – 10:30 PM</p>
+      </div>
+      <div>
+        <h3>📞 Teléfono / WhatsApp</h3>
+        <p>(55) 1234-5678<br>Pedidos para llevar y reservas</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="cta-section">
+      <h2>¿Tienes hambre hoy?</h2>
+      <p>Haz tu pedido o reserva tu mesa en segundos directo por WhatsApp.</p>
+      <!-- Cambia el número después de wa.me/521... por el del cliente -->
+      <a href="https://wa.me/5215512345678?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" class="btn">
+        💬 Pedir por WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 La Brasa Dorada. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>
